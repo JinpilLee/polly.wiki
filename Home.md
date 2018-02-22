@@ -6,3 +6,7 @@ Welcome to the polly wiki!
 - 配列参照はREAD/WRITEのどちらかだけ。
 - 配列のWRITEはすべて同じ場所を参照する式でないといけない。
 - READ/WRITEする配列の数が同じでないといけない。
+
+言語構文（案）
+- #pragma spd offload
+- #pragma spd loop vector_width(const-int) unroll(const-int) switch(boolean) connect(var-list)
