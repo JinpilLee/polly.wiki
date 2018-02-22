@@ -6,6 +6,7 @@ Welcome to the polly wiki!
 - 配列参照はREAD/WRITEのどちらかだけ。
 - 配列のWRITEはすべて同じ場所を参照する式でないといけない。
 - READ/WRITEする配列の数が同じでないといけない。
+- DFGでフィードバックループが生成されるような式はかけない。
 
 言語構文（案）
 - #pragma spd offload
