@@ -1,5 +1,6 @@
 Welcome to the polly wiki!
 
-- item1.
-- item2.
-- item3.
+ループ文の中の制限事項
+- 配列参照はREAD/WRITEのどちらかだけ。
+- 配列のwriteのindexはすべて同じindex subscriptionの式でないといけない。
+- READ/WRITEする配列の数が同じでないといけない。
