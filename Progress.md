@@ -48,6 +48,7 @@ void calc_on_fpga(void) {
 - ループ文から生成された計算コア。
 - attr[0]の値：(i == 0 || i == M-1 || j = 0 || j == N-1)の時には0, それ以外は1が入るようにCPUで配列を生成。
 - mStreamBackward, mStreamFowardの使い方、delaycycleはこれで正しいか？
+- muxとHDLモジュールのmMux_syncの違いは？このケースだとどちらを使うべきか。
 ```
 Name     kernel0;
 Main_In  {Mi::src0, src1, src2, src3, src4, attr, sop, eop};
