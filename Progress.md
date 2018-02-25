@@ -31,7 +31,6 @@ void top_func(void) {
 
 // void __spd_loop(REGION_NUMBER, VECTOR_LENGTH,
 //                 UNROLL_COUNT, FEEDBACK_LOOP_ENABLE);
-
 inline
 void calc_on_fpga(void) {
   for (int i = 1; i < M-1; i++) {
