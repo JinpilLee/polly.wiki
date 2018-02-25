@@ -1,4 +1,4 @@
-- Input source
+- input source
 ```
 #define M 1024
 #define N 512
@@ -12,7 +12,6 @@ extern float dst[M][N];
 
 extern void calc_on_fpga(void);
 extern void calc_on_cpu(void);
-extern void pointer_swap(float **src, float **dst);
 
 void top_func(void) {
   __spd_begin(0);
@@ -25,4 +24,86 @@ void top_func(void) {
   }
   __spd_end(0);
 }
+
+inline
+void calc_on_fpga(void) {
+  int i, j;
+  for (i = 1; i < M-1; i++) {
+// void __spe_loop(REGION_NUMBER, VECTOR_LENGTH,
+//                 UNROLL_COUNT, FEEDBACK_LOOP_ENABLE);
+    __spd_loop(0, VL, UC, true);
+    for (j = 1; j < N-1; j++) {
+      dst[i][j]
+          = (src[i  ][j]
+          +  src[i-1][j] + src[i][j-1]
+          +  src[i+1][j] + src[i][j+1]) / 5.0;
+    }
+  }
+}
+```
+- output SPD (core)
+```
+Name     kernel0;
+Main_In  {Mi::src0, src1, src2, src3, src4, attr, sop, eop};
+Main_Out {Mo::dst0, dst1, dst2, dst3, dst4, attr, sop, eop};
+HDL      hdl0, 514 xxxv00 = mStreamBackward(src0, 512);
+HDL      hdl0, 514 xxxv01 = mStreamBackward(src1, 512);
+HDL      hdl0, 514 xxxv02 = mStreamBackward(src2, 512);
+HDL      hdl0, 514 xxxv03 = mStreamBackward(src3, 512);
+HDL      hdl0, 514 xxxv04 = mStreamBackward(src4, 512);
+EQU      equ0, add0 = src0 + xxxv00;
+EQU      equ1, add1 = src1 + xxxv01;
+EQU      equ2, add2 = src2 + xxxv02;
+EQU      equ3, add3 = src3 + xxxv03;
+EQU      equ4, add4 = src4 + xxxv04;
+HDL      hdl5, 3 xxxv10 = mStreamBackward(src0, 1);
+HDL      hdl5, 3 xxxv11 = mStreamBackward(src1, 1);
+HDL      hdl5, 3 xxxv12 = mStreamBackward(src2, 1);
+HDL      hdl5, 3 xxxv13 = mStreamBackward(src3, 1);
+HDL      hdl5, 3 xxxv14 = mStreamBackward(src4, 1);
+EQU      equ5, add150 = add0 + xxxv10;
+EQU      equ6, add151 = add1 + xxxv11;
+EQU      equ7, add152 = add2 + xxxv12;
+EQU      equ8, add153 = add3 + xxxv13;
+EQU      equ9, add154 = add4 + xxxv14;
+HDL      hdl10, 514 xxxv20 = mStreamFoward(src0, 512);
+HDL      hdl10, 514 xxxv21 = mStreamFoward(src1, 512);
+HDL      hdl10, 514 xxxv22 = mStreamFoward(src2, 512);
+HDL      hdl10, 514 xxxv23 = mStreamFoward(src3, 512);
+HDL      hdl10, 514 xxxv24 = mStreamFoward(src4, 512);
+EQU      equ10, add210 = add150 + xxxv20;
+EQU      equ11, add211 = add151 + xxxv21;
+EQU      equ12, add212 = add152 + xxxv22;
+EQU      equ13, add213 = add153 + xxxv23;
+EQU      equ14, add214 = add154 + xxxv24;
+HDL      hdl15, 3 xxxv30 = mStreamFoward(src0, 1);
+HDL      hdl15, 3 xxxv31 = mStreamFoward(src1, 1);
+HDL      hdl15, 3 xxxv32 = mStreamFoward(src2, 1);
+HDL      hdl15, 3 xxxv33 = mStreamFoward(src3, 1);
+HDL      hdl15, 3 xxxv34 = mStreamFoward(src4, 1);
+EQU      equ15, add270 = add210 + xxxv30;
+EQU      equ16, add271 = add211 + xxxv31;
+EQU      equ17, add272 = add212 + xxxv32;
+EQU      equ18, add273 = add213 + xxxv33;
+EQU      equ19, add274 = add214 + xxxv34;
+EQU      equ20, conv280 = add270 / 5.000000;
+EQU      equ21, conv281 = add271 / 5.000000;
+EQU      equ22, conv282 = add272 / 5.000000;
+EQU      equ23, conv283 = add273 / 5.000000;
+EQU      equ24, conv284 = add274 / 5.000000;
+EQU      equ25, dst0 = mux(src0, conv280, Mi::attr[0]);
+EQU      equ26, dst1 = mux(src1, conv281, Mi::attr[0]);
+EQU      equ27, dst2 = mux(src2, conv282, Mi::attr[0]);
+EQU      equ28, dst3 = mux(src3, conv283, Mi::attr[0]);
+EQU      equ29, dst4 = mux(src4, conv284, Mi::attr[0]);
+DRCT     (Mo::attr, Mo::sop, Mo::eop) = (MI::attr, Mi::sop, Mi::eop);
+```
+- output SPD (coreをunrollするトップモジュール)
+```
+Name     UC3_kernel0;
+Main_In  {Mi::src0, src1, src2, src3, src4, attr, sop, eop};
+Main_Out {Mo::dst0, dst1, dst2, dst3, dst4, attr, sop, eop};
+HDL      core0, ###, (xxxt000, xxxt001, xxxt002, xxxt003, xxxt004, xxxt10, xxxt20, xxxt30) = kernel0(src0, src1, src2, src3, src4, Mi::attr, Mi::sop, Mi::eop);
+HDL      core1, ###, (xxxt010, xxxt011, xxxt012, xxxt013, xxxt014, xxxt11, xxxt21, xxxt31) = kernel0(xxxt000, xxxt001, xxxt002, xxxt003, xxxt004, xxxt10, xxxt20, xxxt30);
+HDL      core2, ###, (dst0, dst1, dst2, dst3, dst4, Mo::attr, Mo::sop, Mo::eop) = kernel0(xxxt010, xxxt011, xxxt012, xxxt013, xxxt014, xxxt11, xxxt21, xxxt31);
 ```
