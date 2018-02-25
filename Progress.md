@@ -31,12 +31,11 @@ void top_func(void) {
 
 inline
 void calc_on_fpga(void) {
-  int i, j;
-  for (i = 1; i < M-1; i++) {
+  for (int i = 1; i < M-1; i++) {
 // void __spd_loop(REGION_NUMBER, VECTOR_LENGTH,
 //                 UNROLL_COUNT, FEEDBACK_LOOP_ENABLE);
     __spd_loop(0, VL, UC, true);
-    for (j = 1; j < N-1; j++) {
+    for (int j = 1; j < N-1; j++) {
       dst[i][j]
           = (src[i  ][j]
           +  src[i-1][j] + src[i][j-1]
