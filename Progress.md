@@ -1,5 +1,8 @@
 # 20180225
 ## input source (test.c)
+- spd_loopにunrollする回数を指定できるように変更。
+- 時間イテレーションループ文は手動でunroll（マクロ宣言によって一応自動化できている？）
+- 時間イテレーションを直接unrollする文法を導入することも可能であるが、FPGAの部分以外（CPUで実行される部分）に影響がある。CPUバージョンとの整合性も含めて検討が必要なので今回は実装していない。
 ```
 #define M 1024
 #define N 512
@@ -42,7 +45,8 @@ void calc_on_fpga(void) {
   }
 }
 ```
-## output SPD (kernel0.spd, 計算コア)
+## output SPD (kernel0.spd)
+- ループ文から生成された計算コア。
 - attr[0]の値：(i == 0 || i == M-1 || j = 0 || j == N-1)の時には0, それ以外は1が入るようにCPUで配列を生成。
 - mStreamBackward, mStreamFowardの使い方、delaycycleはこれで正しいか？
 ```
@@ -101,7 +105,8 @@ EQU      equ28, dst3 = mux(src3, conv283, Mi::attr[0]);
 EQU      equ29, dst4 = mux(src4, conv284, Mi::attr[0]);
 DRCT     (Mo::attr, Mo::sop, Mo::eop) = (MI::attr, Mi::sop, Mi::eop);
 ```
-## output SPD (UC3_kernel0.spd, 計算コアをunrollするトップモジュール)
+## output SPD (UC3_kernel0.spd)
+- 計算コアをunrollするトップモジュール。
 - kernel0のdelaycycleはコンパイルしないとわからないので###にしている。手動で修正が必要。
 ```
 Name     UC3_kernel0;
