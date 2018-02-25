@@ -1,4 +1,5 @@
-- input source (test.c)
+# 20180225
+## input source (test.c)
 ```
 #define M 1024
 #define N 512
@@ -41,7 +42,9 @@ void calc_on_fpga(void) {
   }
 }
 ```
-- output SPD (kernel0.spd, 計算コア)
+## output SPD (kernel0.spd, 計算コア)
+- attr[0]の値：(i == 0 || i == M-1 || j = 0 || j == N-1)の時には0, それ以外は1が入るようにCPUで配列を生成。
+- mStreamBackward, mStreamFowardの使い方、delaycycleはこれで正しいか？
 ```
 Name     kernel0;
 Main_In  {Mi::src0, src1, src2, src3, src4, attr, sop, eop};
@@ -98,7 +101,8 @@ EQU      equ28, dst3 = mux(src3, conv283, Mi::attr[0]);
 EQU      equ29, dst4 = mux(src4, conv284, Mi::attr[0]);
 DRCT     (Mo::attr, Mo::sop, Mo::eop) = (MI::attr, Mi::sop, Mi::eop);
 ```
-- output SPD (UC3_kernel0.spd, 計算コアをunrollするトップモジュール)
+## output SPD (UC3_kernel0.spd, 計算コアをunrollするトップモジュール)
+- kernel0のdelaycycleはコンパイルしないとわからないので###にしている。手動で修正が必要。
 ```
 Name     UC3_kernel0;
 Main_In  {Mi::src0, src1, src2, src3, src4, attr, sop, eop};
