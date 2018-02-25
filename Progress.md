@@ -1,4 +1,4 @@
-- input source
+- input source (test.c)
 ```
 #define M 1024
 #define N 512
@@ -41,7 +41,7 @@ void calc_on_fpga(void) {
   }
 }
 ```
-- output SPD (core)
+- output SPD (kernel0.spd, 計算コア)
 ```
 Name     kernel0;
 Main_In  {Mi::src0, src1, src2, src3, src4, attr, sop, eop};
@@ -98,7 +98,7 @@ EQU      equ28, dst3 = mux(src3, conv283, Mi::attr[0]);
 EQU      equ29, dst4 = mux(src4, conv284, Mi::attr[0]);
 DRCT     (Mo::attr, Mo::sop, Mo::eop) = (MI::attr, Mi::sop, Mi::eop);
 ```
-- output SPD (coreをunrollするトップモジュール)
+- output SPD (UC3_kernel0.spd, 計算コアをunrollするトップモジュール)
 ```
 Name     UC3_kernel0;
 Main_In  {Mi::src0, src1, src2, src3, src4, attr, sop, eop};
