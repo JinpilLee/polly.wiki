@@ -33,7 +33,7 @@ inline
 void calc_on_fpga(void) {
   int i, j;
   for (i = 1; i < M-1; i++) {
-// void __spe_loop(REGION_NUMBER, VECTOR_LENGTH,
+// void __spd_loop(REGION_NUMBER, VECTOR_LENGTH,
 //                 UNROLL_COUNT, FEEDBACK_LOOP_ENABLE);
     __spd_loop(0, VL, UC, true);
     for (j = 1; j < N-1; j++) {
