@@ -47,6 +47,8 @@ void calc_on_fpga(void) {
 ## output SPD (kernel0.spd)
 - ループ文から生成された計算コア。
 - attr[0]の値：(i == 0 || i == M-1 || j = 0 || j == N-1)の時には0, それ以外は1が入るようにCPUで配列を生成。
+- attr[0]はループイテレーションの実行domainを表す。ループ文の中で現れるその他の条件文はattr[1], attr[2]...を使って実装する予定。
+- muxの中でattr[0] & attr[1]のように論理式が使えると便利（今でも使える？）。
 - mStreamBackward, mStreamFowardの使い方、delaycycleはこれで正しいか？
 - muxとHDLモジュールのmMux_syncの違いは？このケースだとどちらを使うべきか。
 ```
