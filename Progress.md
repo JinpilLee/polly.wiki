@@ -1,3 +1,59 @@
+# 20180226
+## output SPD (kernel0.spd)
+- mStream{Foward|Backward}の呼び出し形式を修正。
+- input, output portの名前を修正。
+- SPGenコンパイラでコンパイルが正常終了することを確認した。
+```
+Name     kernel0;
+Main_In  {Mi::src0, src1, src2, src3, src4, iattr, sop, eop};
+Main_Out {Mo::dst0, dst1, dst2, dst3, dst4, oattr, sop, eop};
+HDL      hdl0, 2, (xxxv00)() = mStreamBackward(src0, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(512)>;
+HDL      hdl1, 2, (xxxv01)() = mStreamBackward(src1, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(512)>;
+HDL      hdl2, 2, (xxxv02)() = mStreamBackward(src2, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(512)>;
+HDL      hdl3, 2, (xxxv03)() = mStreamBackward(src3, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(512)>;
+HDL      hdl4, 2, (xxxv04)() = mStreamBackward(src4, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(512)>;
+HDL      hdl5, 2, (xxxv10)() = mStreamBackward(src0, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(1)>;
+HDL      hdl6, 2, (xxxv11)() = mStreamBackward(src1, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(1)>;
+HDL      hdl7, 2, (xxxv12)() = mStreamBackward(src2, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(1)>;
+HDL      hdl8, 2, (xxxv13)() = mStreamBackward(src3, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(1)>;
+HDL      hdl9, 2, (xxxv14)() = mStreamBackward(src4, Mi::eop[0])(), <.pConstWord(0),.pBwdCycles(1)>;
+EQU      equ0, add0 = xxxv00 + xxxv10;
+EQU      equ1, add1 = xxxv01 + xxxv11;
+EQU      equ2, add2 = xxxv02 + xxxv12;
+EQU      equ3, add3 = xxxv03 + xxxv13;
+EQU      equ4, add4 = xxxv04 + xxxv14;
+HDL      hdl10, 514, (xxxv20)() = mStreamFoward(src0, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(512)>;
+HDL      hdl11, 514, (xxxv21)() = mStreamFoward(src1, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(512)>;
+HDL      hdl12, 514, (xxxv22)() = mStreamFoward(src2, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(512)>;
+HDL      hdl13, 514, (xxxv23)() = mStreamFoward(src3, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(512)>;
+HDL      hdl14, 514, (xxxv24)() = mStreamFoward(src4, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(512)>;
+EQU      equ5, add170 = add0 + xxxv20;
+EQU      equ6, add171 = add1 + xxxv21;
+EQU      equ7, add172 = add2 + xxxv22;
+EQU      equ8, add173 = add3 + xxxv23;
+EQU      equ9, add174 = add4 + xxxv24;
+HDL      hdl15, 3, (xxxv30)() = mStreamFoward(src0, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(1)>;
+HDL      hdl16, 3, (xxxv31)() = mStreamFoward(src1, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(1)>;
+HDL      hdl17, 3, (xxxv32)() = mStreamFoward(src2, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(1)>;
+HDL      hdl18, 3, (xxxv33)() = mStreamFoward(src3, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(1)>;
+HDL      hdl19, 3, (xxxv34)() = mStreamFoward(src4, Mi::eop[0])(), <.pConstWord(0),.pFwdCycles(1)>;
+EQU      equ10, add230 = add170 + xxxv30;
+EQU      equ11, add231 = add171 + xxxv31;
+EQU      equ12, add232 = add172 + xxxv32;
+EQU      equ13, add233 = add173 + xxxv33;
+EQU      equ14, add234 = add174 + xxxv34;
+EQU      equ15, conv240 = add230 * 0.250000;
+EQU      equ16, conv241 = add231 * 0.250000;
+EQU      equ17, conv242 = add232 * 0.250000;
+EQU      equ18, conv243 = add233 * 0.250000;
+EQU      equ19, conv244 = add234 * 0.250000;
+EQU      equ20, dst0 = mux(src0, conv240, iattr[0]);
+EQU      equ21, dst1 = mux(src1, conv241, iattr[0]);
+EQU      equ22, dst2 = mux(src2, conv242, iattr[0]);
+EQU      equ23, dst3 = mux(src3, conv243, iattr[0]);
+EQU      equ24, dst4 = mux(src4, conv244, iattr[0]);
+DRCT     (oattr, Mo::sop, Mo::eop) = (iattr, Mi::sop, Mi::eop);
+```
 # 20180225
 ## input source (test.c)
 - spd_loopにunrollする回数を指定できるように変更。
